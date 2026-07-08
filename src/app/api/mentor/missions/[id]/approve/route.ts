@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { calculateLevel } from '@/lib/constants/game'
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id: teenMissionId } = await params
@@ -38,28 +37,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     .update({ status: 'approved', completed_at: new Date().toISOString() })
     .eq('id', teenMissionId)
 
-  // Adiciona XP ao teen
-  const { data: currentXp } = await supabase
-    .from('teen_xp')
-    .select('total_xp, current_level, autonomy_index')
-    .eq('teen_id', tm.teen_id)
-    .single()
-
-  if (currentXp) {
-    const newTotal = (currentXp.total_xp ?? 0) + xpReward
-    const newLevel = calculateLevel(newTotal)
-    const newAutonomy = Math.min(100, (currentXp.autonomy_index ?? 0) + 2)
-
-    await supabase
-      .from('teen_xp')
-      .update({
-        total_xp: newTotal,
-        current_level: newLevel,
-        autonomy_index: newAutonomy,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('teen_id', tm.teen_id)
-  }
+  // Atomic XP increment — eliminates read-then-write race condition (migration 017)
+  await supabase.rpc('increment_teen_xp', {
+    p_teen_id: tm.teen_id,
+    p_xp_reward: xpReward,
+  })
 
   return NextResponse.redirect(new URL('/mentor', req.url), 303)
 }
