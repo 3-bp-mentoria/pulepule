@@ -176,6 +176,7 @@ export default function BehaviorModal({ behavior, userId, onClose, onRefresh }: 
   async function handleStart() {
     if (!behavior?.missionId) return
     if (narration.trim().length >= 20) {
+      setValidating(true)
       setLocalStatus('in_progress')
       await handleValidate()
       return
@@ -256,6 +257,7 @@ export default function BehaviorModal({ behavior, userId, onClose, onRefresh }: 
         <div className="bg-gradient-to-r from-teen-purple to-parent-blue p-6 md:rounded-t-3xl rounded-t-3xl relative">
           <button
             onClick={onClose}
+            aria-label="Fechar"
             className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 transition-colors text-white/80 text-sm"
           >
             ✕
