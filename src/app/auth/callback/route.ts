@@ -45,7 +45,14 @@ export async function GET(request: NextRequest) {
         const onboarded = user.user_metadata?.onboarded
         const role = user.user_metadata?.role ?? 'teen'
         if (!onboarded) return NextResponse.redirect(`${origin}/onboarding`)
-        const dest = role === 'parent' ? '/parent' : role === 'mentor' ? '/mentor' : '/teen'
+        const dest =
+          role === 'admin'
+            ? '/admin'
+            : role === 'parent'
+              ? '/parent'
+              : role === 'mentor'
+                ? '/mentor'
+                : '/teen'
         return NextResponse.redirect(`${origin}${dest}`)
       }
 
