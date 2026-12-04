@@ -10,7 +10,6 @@ import type { UserRole } from '@/lib/types/database'
 const ROLES: { value: UserRole; label: string; icon: string; desc: string }[] = [
   { value: 'teen', label: 'Jovem / Adolescente', icon: '🦅', desc: 'Jovem protagonista' },
   { value: 'parent', label: 'Pai / Mãe', icon: '👨‍👩‍👦', desc: 'Acompanhe o progresso' },
-  { value: 'mentor', label: 'Mentor', icon: '🌟', desc: 'Guie jovens líderes' },
 ]
 
 export default function SignupPage() {
@@ -121,7 +120,7 @@ export default function SignupPage() {
             {/* Tipo de conta */}
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">Sou um(a)...</label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {ROLES.map((r) => (
                   <button
                     key={r.value}
