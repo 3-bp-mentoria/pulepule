@@ -34,6 +34,7 @@ export default async function AdminUsuarios() {
     .from('profiles')
     .select('*')
     .order('created_at', { ascending: false })
+    .limit(100)
 
   const teenIds = profiles?.filter((p) => p.role === 'teen').map((p) => p.id) ?? []
   const { data: xpData } = await supabase

@@ -90,6 +90,7 @@ export default function JourneyPath({ behaviors, onSelectBehavior }: Props) {
                 <button
                   onClick={() => behavior.status !== 'locked' && onSelectBehavior(behavior.id)}
                   disabled={behavior.status === 'locked'}
+                  aria-label={`Comportamento ${behavior.number}: ${behavior.title}${behavior.status === 'locked' ? ' (bloqueado)' : behavior.status === 'completed' ? ' (concluído)' : ''}`}
                   className={`relative w-16 h-16 rounded-full flex flex-col items-center justify-center transition-all shadow-lg select-none ${
                     behavior.status === 'completed'
                       ? 'bg-level-up text-white shadow-level-up/30 active:scale-95'

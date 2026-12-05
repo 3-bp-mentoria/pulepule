@@ -35,13 +35,15 @@ export default async function ReportPage() {
   }
 
   if (role === 'mentor') {
-    const { data: link } = await supabase
-      .from('parent_teen')
-      .select('teen_id')
-      .eq('parent_id', user.id)
-      .limit(1)
-      .single()
-    if (link) teenId = link.teen_id
+    // Tabela mentor_teen não está implementada — relatório de teen não disponível para mentores
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-6">
+        <h1 className="text-2xl font-black text-white mb-2">Relatório de Progresso</h1>
+        <p className="text-gray-400 text-sm">
+          Relatório de teen não disponível para mentores no momento.
+        </p>
+      </div>
+    )
   }
 
   // Buscar nome do teen se não for o próprio

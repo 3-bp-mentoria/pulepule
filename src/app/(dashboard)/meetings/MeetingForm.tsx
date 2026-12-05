@@ -37,7 +37,7 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
     })
 
     if (err) {
-      setError('Erro ao registrar reuniao. Tente novamente.')
+      setError('Erro ao registrar reunião. Tente novamente.')
     } else {
       setSuccess(true)
       setTopic('')
@@ -50,7 +50,7 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
 
   return (
     <div className="bg-gray-900 rounded-2xl p-5 border border-gray-800 space-y-4">
-      <h2 className="font-black text-white">Registrar Reuniao</h2>
+      <h2 className="font-black text-white">Registrar Reunião</h2>
 
       {error && (
         <div className="bg-red-950/50 border border-red-800 text-red-400 rounded-xl px-4 py-3 text-sm">
@@ -59,7 +59,7 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
       )}
       {success && (
         <div className="bg-green-950/50 border border-green-800 text-green-400 rounded-xl px-4 py-3 text-sm font-semibold">
-          Reuniao registrada com sucesso!
+          Reunião registrada com sucesso!
         </div>
       )}
 
@@ -88,7 +88,7 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
         {/* Data */}
         <div>
           <label className="block text-sm font-semibold text-gray-400 mb-1.5">
-            Data da reuniao
+            Data da reunião
           </label>
           <input
             type="date"
@@ -103,7 +103,7 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
         {/* Duracao */}
         <div>
           <label className="block text-sm font-semibold text-gray-400 mb-1.5">
-            Duracao: <span className="text-white">{duration} min</span>
+            Duração: <span className="text-white">{duration} min</span>
           </label>
           <input
             type="range"
@@ -123,13 +123,13 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
         {/* Topico */}
         <div>
           <label className="block text-sm font-semibold text-gray-400 mb-1.5">
-            Topico principal (opcional)
+            Tópico principal (opcional)
           </label>
           <input
             type="text"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="Ex: Metas do mes, resolucao de conflitos..."
+            placeholder="Ex: Metas do mês, resolução de conflitos..."
             maxLength={200}
             className="w-full bg-gray-800 border-2 border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-teen-purple transition-colors placeholder-gray-600"
           />
@@ -138,12 +138,12 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
         {/* Notas */}
         <div>
           <label className="block text-sm font-semibold text-gray-400 mb-1.5">
-            Anotacoes (opcional)
+            Anotações (opcional)
           </label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="O que foi discutido? Quais foram as conclusoes?"
+            placeholder="O que foi discutido? Quais foram as conclusões?"
             rows={3}
             maxLength={1000}
             className="w-full bg-gray-800 border-2 border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-teen-purple transition-colors resize-none placeholder-gray-600"
@@ -155,7 +155,7 @@ export default function MeetingForm({ teenId, recordedBy }: Props) {
           disabled={loading}
           className="w-full bg-teen-purple text-white font-bold py-3.5 rounded-xl hover:bg-purple-700 transition-colors disabled:opacity-60 min-h-[44px]"
         >
-          {loading ? 'Registrando...' : 'Registrar Reuniao'}
+          {loading ? 'Registrando...' : 'Registrar Reunião'}
         </button>
       </form>
     </div>

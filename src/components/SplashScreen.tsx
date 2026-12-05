@@ -8,8 +8,8 @@ export default function SplashScreen() {
   const [gone, setGone] = useState(false)
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setFading(true), 13500)
-    const goneTimer = setTimeout(() => setGone(true), 15000)
+    const fadeTimer = setTimeout(() => setFading(true), 3500)
+    const goneTimer = setTimeout(() => setGone(true), 5000)
     return () => {
       clearTimeout(fadeTimer)
       clearTimeout(goneTimer)
@@ -20,7 +20,7 @@ export default function SplashScreen() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 bg-[#5a1a2e] flex flex-col items-center justify-center transition-opacity duration-[1500ms] ${
+      className={`fixed inset-0 z-50 bg-gradient-to-br from-teen-purple via-purple-600 to-parent-blue flex flex-col items-center justify-center transition-opacity duration-[1500ms] ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >

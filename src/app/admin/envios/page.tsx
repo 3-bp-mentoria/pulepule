@@ -38,6 +38,7 @@ export default async function AdminEnvios() {
     .from('teen_missions')
     .select('*')
     .order('updated_at', { ascending: false })
+    .limit(100)
 
   const teenIds = [...new Set(submissions?.map((s) => s.teen_id) ?? [])]
   const missionIds = [...new Set(submissions?.map((s) => s.mission_id) ?? [])]

@@ -38,7 +38,14 @@ export default function LoginPage() {
     if (!onboarded) {
       router.push('/onboarding')
     } else {
-      const dest = role === 'parent' ? '/parent' : role === 'mentor' ? '/mentor' : '/teen'
+      const dest =
+        role === 'admin'
+          ? '/admin'
+          : role === 'parent'
+            ? '/parent'
+            : role === 'mentor'
+              ? '/mentor'
+              : '/teen'
       router.push(dest)
     }
     router.refresh()

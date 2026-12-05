@@ -1,7 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-
-const LEVEL_NAMES = ['Explorador', 'Aprendiz', 'Guerreiro', 'Herói', 'Lenda']
+import { getLevelName } from '@/lib/constants/game'
 
 export default async function AdminRanking() {
   const supabase = await createClient()
@@ -14,6 +13,7 @@ export default async function AdminRanking() {
     .from('teen_xp')
     .select('*')
     .order('total_xp', { ascending: false })
+    .limit(50)
 
   const teenIds = xpData?.map((x) => x.teen_id) ?? []
   const { data: profiles } = await supabase
@@ -75,7 +75,7 @@ export default async function AdminRanking() {
             <tbody className="divide-y divide-gray-800">
               {xpData?.map((x, i) => {
                 const profile = profileMap[x.teen_id]
-                const levelName = LEVEL_NAMES[Math.min(x.current_level - 1, LEVEL_NAMES.length - 1)]
+                const levelName = getLevelName(x.current_level)
                 const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : null
 
                 return (

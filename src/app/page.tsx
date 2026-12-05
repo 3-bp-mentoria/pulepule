@@ -34,10 +34,10 @@ export default function Home() {
 
       {/* ── HERO ───────────────────────────────────────────────── */}
       <section className="pt-20 min-h-screen flex flex-col">
-        <div className="flex-1 bg-gray-950 relative overflow-hidden flex items-center border-b border-gray-800">
+        <div className="flex-1 bg-gradient-to-br from-teen-purple via-purple-600 to-parent-blue relative overflow-hidden flex items-center border-b border-white/10">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-20 left-10 w-72 h-72 bg-teen-purple/8 rounded-full blur-3xl" />
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-parent-blue/8 rounded-full blur-3xl" />
+            <div className="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-20 right-10 w-96 h-96 bg-parent-blue/20 rounded-full blur-3xl" />
           </div>
 
           <div className="relative max-w-6xl mx-auto px-4 py-24 w-full">

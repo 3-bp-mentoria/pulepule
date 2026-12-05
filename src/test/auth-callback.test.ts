@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 
 // Testa a lógica de decisão do auth/callback/route.ts
 
-type Role = 'teen' | 'parent' | 'mentor'
+type Role = 'teen' | 'parent' | 'mentor' | 'admin'
 
 function resolveCallbackRedirect(params: {
   hasCode: boolean
@@ -20,6 +20,7 @@ function resolveCallbackRedirect(params: {
 
   if (!onboarded) return `${origin}/onboarding`
 
+  if (role === 'admin') return `${origin}/admin`
   if (role === 'parent') return `${origin}/parent`
   if (role === 'mentor') return `${origin}/mentor`
   return `${origin}/teen`
@@ -128,5 +129,17 @@ describe('Auth Callback: confirmação de email — onboardado', () => {
       origin,
     })
     expect(result).toBe(`${origin}/mentor`)
+  })
+
+  it('admin onboardado → /admin', () => {
+    const result = resolveCallbackRedirect({
+      hasCode: true,
+      hasError: false,
+      type: null,
+      onboarded: true,
+      role: 'admin',
+      origin,
+    })
+    expect(result).toBe(`${origin}/admin`)
   })
 })
